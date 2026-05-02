@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="JaMandi Coffee Café — proudly South African breakfasts, burgers, toasted sarmies & great coffee. 39 Murray Street, Mbombela." />
+<title>JaMandi Coffee Café — Mbombela's Neighbourhood Eatery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__brand" aria-label="JaMandi home">
+    <span class="nav__mark">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M14 20h12M20 14v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="nav__word">JaMandi Coffee Café</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#favourites">Favourites</a>
+    <a href="#visit">Visit</a>
+  </nav>
+
+  <a href="#visit" class="nav__cta">Find Us
+    <span aria-hidden="true">→</span>
+  </a>
+
+  <button class="nav__burger" aria-label="Open menu" aria-expanded="false" id="burger">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true">
+    <svg class="hero__shape hero__shape--1" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="100" fill="currentColor"/>
+    </svg>
+    <svg class="hero__shape hero__shape--2" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="100" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__eyebrow">
+      <span class="dot"></span>
+      <span>Proudly Mbombela · 39 Murray St</span>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="reveal">Big breakfasts,</span>
+      <span class="reveal">honest <em>meals</em>,</span>
+      <span class="reveal">a proper <span class="underline-stroke">cup of coffee</span>.</span>
+    </h1>
+
+    <p class="hero__lede reveal">
+      A friendly neighbourhood eatery on Murray Street — serving up classic South
+      African breakfasts, juicy burgers, toasted sarmies, milkshakes and great
+      coffee. Sit down, take it away, or grab a quick bite on your way through town.
+    </p>
+
+    <div class="hero__cta reveal">
+      <a href="#menu" class="btn btn--primary">View the menu
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#visit" class="btn btn--ghost">Plan your visit</a>
+    </div>
+
+    <div class="hero__meta reveal">
+      <div>
+        <span class="hero__meta-num">07:00</span>
+        <span class="hero__meta-lbl">Breakfast served</span>
+      </div>
+      <div>
+        <span class="hero__meta-num">100%</span>
+        <span class="hero__meta-lbl">Beef patties</span>
+      </div>
+      <div>
+        <span class="hero__meta-num">R65+</span>
+        <span class="hero__meta-lbl">Mains from</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span>scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon__track">
+      <span>Breakfast All Day</span><span>★</span>
+      <span>Hand-Made Burgers</span><span>★</span>
+      <span>Lowveld Hospitality</span><span>★</span>
+      <span>Eat-In · Takeaway</span><span>★</span>
+      <span>Breakfast All Day</span><span>★</span>
+      <span>Hand-Made Burgers</span><span>★</span>
+      <span>Lowveld Hospitality</span><span>★</span>
+      <span>Eat-In · Takeaway</span><span>★</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section class="story" id="story">
+  <div class="story__grid">
+    <div class="story__art">
+      <div class="story__plate">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <defs>
+            <radialGradient id="bun" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#f0c47a"/>
+              <stop offset="100%" stop-color="#b3742a"/>
+            </radialGradient>
+            <linearGradient id="patty" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5a2b14"/>
+              <stop offset="100%" stop-color="#3a1a08"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Plate -->
+          <ellipse cx="160" cy="245" rx="148" ry="24" fill="#e2d4b8"/>
+          <ellipse cx="160" cy="240" rx="148" ry="24" fill="#fff8e8"/>
+          <ellipse cx="160" cy="238" rx="130" ry="20" fill="#f6ecd6"/>
+
+          <!-- Bottom bun -->
+          <path d="M70 226 Q70 204 90 202 L230 202 Q250 204 250 226 Z" fill="#c98a3e"/>
+          <!-- Lettuce -->
+          <path d="M68 202 Q90 194 110 200 Q130 192 152 198 Q175 190 198 198 Q220 192 252 202 L252 206 L68 206 Z" fill="#7d8f47"/>
+          <!-- Tomato slice -->
+          <ellipse cx="160" cy="192" rx="92" ry="6" fill="#c64a2a"/>
+          <ellipse cx="160" cy="190" rx="92" ry="6" fill="#d65a3a"/>
+          <!-- Cheese -->
+          <path d="M76 184 L244 184 L240 190 L80 190 Z" fill="#e8b834"/>
+          <path d="M70 180 L252 180 L246 186 L78 186 Z" fill="#f0c844"/>
+          <!-- Patty -->
+          <ellipse cx="160" cy="172" rx="92" ry="10" fill="url(#patty)"/>
+          <ellipse cx="160" cy="169" rx="92" ry="9" fill="#4a2310"/>
+          <!-- Top bun -->
+          <path d="M68 162 Q68 106 160 102 Q252 106 252 162 Z" fill="url(#bun)"/>
+          <!-- Sesame seeds -->
+          <ellipse cx="120" cy="131" rx="3" ry="2" fill="#fff5d8" opacity=".9"/>
+          <ellipse cx="160" cy="121" rx="3" ry="2" fill="#fff5d8" opacity=".9"/>
+          <ellipse cx="195" cy="134" rx="3" ry="2" fill="#fff5d8" opacity=".9"/>
+          <ellipse cx="140" cy="141" rx="3" ry="2" fill="#fff5d8" opacity=".9"/>
+          <ellipse cx="180" cy="146" rx="3" ry="2" fill="#fff5d8" opacity=".9"/>
+          <ellipse cx="100" cy="146" rx="3" ry="2" fill="#fff5d8" opacity=".9"/>
+          <ellipse cx="218" cy="148" rx="3" ry="2" fill="#fff5d8" opacity=".9"/>
+
+          <!-- Steam -->
+          <g class="steam" stroke="#a8482a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".5">
+            <path d="M120 86 Q115 76 120 66 Q125 56 120 46"/>
+            <path d="M160 81 Q155 71 160 61 Q165 51 160 41"/>
+            <path d="M200 86 Q195 76 200 66 Q205 56 200 46"/>
+          </g>
+        </svg>
+      </div>
+      <span class="story__sticker">Local Favourite</span>
+    </div>
+
+    <div class="story__copy">
+      <span class="kicker">Our Story</span>
+      <h2 class="h2">A friendly Mbombela <em>eatery</em> with heart.</h2>
+      <p>
+        Tucked into 39 Murray Street, JaMandi is the kind of place where the
+        coffee comes hot, the breakfasts are generous, and you'll find your
+        regular table waiting on a Saturday morning.
+      </p>
+      <p>
+        We do all the classics, done well — full English breakfasts, juicy
+        burgers, golden toasted sarmies, thick milkshakes and proper espresso.
+        No fuss, just good food at fair prices, served with a smile.
+      </p>
+
+      <ul class="story__values">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1118 0 9 9 0 11-18 0z M3 12h18 M12 3v18" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          <div><strong>Generous portions.</strong> Plates that fill you up — proudly Lowveld-sized.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><strong>Fresh, local ingredients.</strong> From Mbombela suppliers wherever we can.</div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c4-8 14-8 18 0-4 8-14 8-18 0z M12 9a3 3 0 100 6 3 3 0 000-6z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></svg>
+          <div><strong>A warm welcome.</strong> Family-run by Kevin &amp; Madelein Pereira.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="menu" id="menu">
+  <header class="section-head">
+    <span class="kicker kicker--light">The Menu</span>
+    <h2 class="h2 h2--light">Comfort food, <em>done properly</em>.</h2>
+    <p class="section-head__sub">South African favourites, weekday lunches and weekend brunches. Available eat-in or takeaway.</p>
+  </header>
+
+  <div class="menu__tabs" role="tablist">
+    <button class="menu__tab is-active" role="tab" aria-selected="true" data-tab="breakfast">Breakfast</button>
+    <button class="menu__tab" role="tab" aria-selected="false" data-tab="burgers">Burgers</button>
+    <button class="menu__tab" role="tab" aria-selected="false" data-tab="light">Light Meals</button>
+    <button class="menu__tab" role="tab" aria-selected="false" data-tab="drinks">Drinks &amp; Shakes</button>
+  </div>
+
+  <div class="menu__panels">
+
+    <!-- BREAKFAST -->
+    <div class="menu__panel is-active" data-panel="breakfast">
+      <article class="menu__item menu__item--feature">
+        <div>
+          <h3>Big Lowveld Breakfast <span class="badge">house favourite</span></h3>
+          <p>Two eggs your way, bacon, boerewors, pork sausage, grilled tomato, mushrooms, baked beans &amp; toast.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R145</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Eggs Benedict</h3>
+          <p>Two poached eggs on toasted English muffin, gypsy ham &amp; hollandaise.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R125</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>French Toast</h3>
+          <p>Thick-cut, dusted in cinnamon sugar, served with bacon &amp; maple syrup.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R95</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Mince on Toast</h3>
+          <p>Savoury beef mince on buttered toast, topped with a fried egg.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R85</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Flapjack Stack</h3>
+          <p>Three fluffy flapjacks with syrup, butter &amp; whipped cream.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R75</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>The Quick One</h3>
+          <p>Two eggs, bacon &amp; toast. In and out in 15 minutes flat.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R65</span>
+      </article>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu__panel" data-panel="burgers">
+      <article class="menu__item menu__item--feature">
+        <div>
+          <h3>The JaMandi Burger <span class="badge">signature</span></h3>
+          <p>200g beef patty, cheddar, streaky bacon, fried egg, caramelised onion, lettuce &amp; tomato. Served with chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R135</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Cheese &amp; Bacon Burger</h3>
+          <p>Beef patty, melted cheddar, crispy bacon &amp; all the trimmings. Served with chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R115</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Chicken Mayo Burger</h3>
+          <p>Crumbed chicken breast, lettuce, tomato &amp; herb mayo. Served with chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R105</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Chilli Cheese Burger</h3>
+          <p>Beef patty, jalapeños, peppadews &amp; mozzarella. For the brave. Served with chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R125</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Veggie Burger</h3>
+          <p>Lentil &amp; mushroom patty, avo, rocket &amp; sun-dried tomato. Served with chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R110</span>
+      </article>
+    </div>
+
+    <!-- LIGHT MEALS -->
+    <div class="menu__panel" data-panel="light">
+      <article class="menu__item menu__item--feature">
+        <div>
+          <h3>Toasted Chicken Mayo <span class="badge">all-day classic</span></h3>
+          <p>Shredded chicken, mayo, lettuce &amp; tomato on golden toast. Served with chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R85</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Toasted Cheese &amp; Tomato</h3>
+          <p>Mature cheddar &amp; tomato, grilled to a golden crisp. Served with chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R65</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Bacon &amp; Egg Toastie</h3>
+          <p>Streaky bacon &amp; fried egg on buttered toast.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R75</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Steak &amp; Chips Roll</h3>
+          <p>Strips of rump steak, fried onion, mustard mayo on a soft roll. With chips.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R125</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Chicken Schnitzel</h3>
+          <p>Crumbed chicken breast, mushroom or cheese sauce, chips &amp; salad.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R130</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Garden Salad</h3>
+          <p>Mixed leaves, cucumber, peppers, feta &amp; olives. Add chicken +R30.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R70</span>
+      </article>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu__panel" data-panel="drinks">
+      <article class="menu__item menu__item--feature">
+        <div>
+          <h3>Thick Milkshakes <span class="badge">always a hit</span></h3>
+          <p>Chocolate, strawberry, vanilla, lime, bubblegum or salted caramel. Topped with cream.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R55</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Cappuccino</h3>
+          <p>Double shot, steamed milk, dusted with cocoa.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R38</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Café Latte</h3>
+          <p>Smooth &amp; milky. Try it with hazelnut or vanilla syrup.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R42</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Espresso · Americano</h3>
+          <p>Single or double shot. Strong, smooth &amp; satisfying.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R28</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Iced Coffee</h3>
+          <p>Cold-pressed espresso, milk, ice cream &amp; cream.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R52</span>
+      </article>
+      <article class="menu__item">
+        <div>
+          <h3>Fresh Juice · Soft Drinks</h3>
+          <p>Orange, apple, fruit cocktail or your favourite cool drink.</p>
+        </div>
+        <span class="menu__dots"></span>
+        <span class="menu__price">R30</span>
+      </article>
+    </div>
+  </div>
+
+  <p class="menu__note">Prices are indicative · Please ask your server about today's specials &amp; allergens.</p>
+</section>
+
+<!-- ===== FAVOURITES ===== -->
+<section class="favs" id="favourites">
+  <div class="favs__intro">
+    <span class="kicker">Crowd Pleasers</span>
+    <h2 class="h2">Four reasons regulars <em>keep coming back</em>.</h2>
+    <p>The dishes that have earned their place on our menu — and on first-name terms with our regulars.</p>
+  </div>
+
+  <div class="favs__grid">
+
+    <figure class="card card--burger">
+      <div class="card__art" aria-hidden="true">
+        <svg viewBox="0 0 200 160">
+          <ellipse cx="100" cy="140" rx="80" ry="6" fill="#000" opacity=".12"/>
+          <path d="M30 115 Q30 100 50 98 L150 98 Q170 100 170 115 Z" fill="#c98a3e"/>
+          <path d="M28 100 Q50 93 75 98 Q100 91 125 97 Q150 91 172 100 L172 104 L28 104 Z" fill="#7d8f47"/>
+          <ellipse cx="100" cy="91" rx="68" ry="5" fill="#d65a3a"/>
+          <path d="M34 85 L166 85 L162 91 L38 91 Z" fill="#f0c844"/>
+          <ellipse cx="100" cy="77" rx="68" ry="7" fill="#4a2310"/>
+          <path d="M30 70 Q30 35 100 32 Q170 35 170 70 Z" fill="#d49852"/>
+          <ellipse cx="80" cy="53" rx="2" ry="1.5" fill="#fff5d8"/>
+          <ellipse cx="100" cy="47" rx="2" ry="1.5" fill="#fff5d8"/>
+          <ellipse cx="120" cy="55" rx="2" ry="1.5" fill="#fff5d8"/>
+          <ellipse cx="140" cy="50" rx="2" ry="1.5" fill="#fff5d8"/>
+          <ellipse cx="60" cy="57" rx="2" ry="1.5" fill="#fff5d8"/>
+        </svg>
+      </div>
+      <figcaption>
+        <span>01</span>
+        <strong>The JaMandi Burger</strong>
+        <em>Stacked, juicy &amp; legendary</em>
+      </figcaption>
+    </figure>
+
+    <figure class="card card--breakfast">
+      <div class="card__art" aria-hidden="true">
+        <svg viewBox="0 0 200 160">
+          <ellipse cx="100" cy="85" rx="88" ry="55" fill="#fff8e8"/>
+          <ellipse cx="100" cy="85" rx="80" ry="48" fill="#f6ecd6"/>
+          <ellipse cx="65" cy="75" rx="22" ry="18" fill="#fff"/>
+          <circle cx="65" cy="75" r="9" fill="#f0b830"/>
+          <ellipse cx="105" cy="83" rx="22" ry="18" fill="#fff"/>
+          <circle cx="105" cy="83" r="9" fill="#f0b830"/>
+          <path d="M125 65 Q140 60 155 67 Q160 80 145 85 Q130 83 125 70 Z" fill="#c64a2a"/>
+          <path d="M128 70 Q142 67 152 75" stroke="#a0381a" stroke-width="2" fill="none"/>
+          <ellipse cx="135" cy="100" rx="22" ry="7" fill="#8b3a1a" transform="rotate(-15 135 100)"/>
+          <ellipse cx="135" cy="98" rx="22" ry="7" fill="#a8482a" transform="rotate(-15 135 100)"/>
+        </svg>
+      </div>
+      <figcaption>
+        <span>02</span>
+        <strong>Big Lowveld Breakfast</strong>
+        <em>The full plate, properly done</em>
+      </figcaption>
+    </figure>
+
+    <figure class="card card--toastie">
+      <div class="card__art" aria-hidden="true">
+        <svg viewBox="0 0 200 160">
+          <ellipse cx="100" cy="135" rx="70" ry="6" fill="#000" opacity=".1"/>
+          <path d="M40 115 L100 50 L160 115 Z" fill="#d49852"/>
+          <path d="M55 115 L100 65 L145 115 Z" fill="#f0c844"/>
+          <path d="M70 115 L100 80 L130 115 Z" fill="#e8b834"/>
+          <path d="M40 115 L160 115 L155 130 L45 130 Z" fill="#b3742a"/>
+          <circle cx="92" cy="92" r="3.5" fill="#7d8f47" opacity=".8"/>
+          <circle cx="105" cy="98" r="3" fill="#c64a2a" opacity=".85"/>
+        </svg>
+      </div>
+      <figcaption>
+        <span>03</span>
+        <strong>Toasted Sarmies</strong>
+        <em>Crisp outside, melty middle</em>
+      </figcaption>
+    </figure>
+
+    <figure class="card card--shake">
+      <div class="card__art" aria-hidden="true">
+        <svg viewBox="0 0 200 160">
+          <path d="M65 55 L135 55 L128 145 L72 145 Z" fill="#f6ecd6" opacity=".4"/>
+          <path d="M65 55 L135 55 L128 145 L72 145 Z" fill="none" stroke="#3a1a08" stroke-width="2"/>
+          <path d="M68 60 L132 60 L127 140 L73 140 Z" fill="#d97a4a"/>
+          <path d="M62 55 Q70 35 100 37 Q130 35 138 55 Q125 47 110 50 Q100 40 90 50 Q75 47 62 55 Z" fill="#fff5e0"/>
+          <circle cx="100" cy="37" r="6" fill="#c64a2a"/>
+          <path d="M100 31 Q105 23 112 23" stroke="#5a7d2a" stroke-width="2" fill="none"/>
+          <rect x="115" y="25" width="4" height="50" fill="#e8b834" transform="rotate(15 117 50)"/>
+        </svg>
+      </div>
+      <figcaption>
+        <span>04</span>
+        <strong>Thick Milkshakes</strong>
+        <em>Six flavours, always cold</em>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+
+<!-- ===== TESTIMONIAL ===== -->
+<section class="quote" aria-label="Customer note">
+  <svg class="quote__mark" viewBox="0 0 60 60" aria-hidden="true">
+    <path d="M14 36c0-10 6-18 16-22-2 4-4 8-4 14h6v18H14V36zm26 0c0-10 6-18 16-22-2 4-4 8-4 14h6v18H40V36z" fill="currentColor"/>
+  </svg>
+  <blockquote>
+    <p>The breakfast is reason enough. The burgers are why I keep coming back.</p>
+    <footer>— A regular customer, Saturday morning</footer>
+  </blockquote>
+</section>
+
+<!-- ===== VISIT ===== -->
+<section class="visit" id="visit">
+  <div class="visit__grid">
+    <div class="visit__copy">
+      <span class="kicker">Come Find Us</span>
+      <h2 class="h2">39 Murray Street, <em>Mbombela</em>.</h2>
+      <p class="visit__intro">Right in the centre of town. Walk-ins welcome — though for larger groups on weekends, a quick call ahead never hurts.</p>
+
+      <div class="visit__details">
+        <div class="visit__block">
+          <h3>Hours</h3>
+          <ul>
+            <li><span>Mon — Fri</span><span>07:00 — 17:00</span></li>
+            <li><span>Saturday</span><span>07:30 — 15:00</span></li>
+            <li><span>Sunday</span><span>08:00 — 13:00</span></li>
+          </ul>
+        </div>
+
+        <div class="visit__block">
+          <h3>Find Us</h3>
+          <ul>
+            <li><span>Address</span><span>39 Murray St, 1201</span></li>
+            <li><span>Town</span><span>Mbombela, Mpumalanga</span></li>
+            <li><span>Service</span><span>Eat-in &amp; takeaway</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="visit__cta">
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=39+Murray+Street+Mbombela" target="_blank" rel="noopener">Open in Maps
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#newsletter">Stay in touch</a>
+      </div>
+    </div>
+
+    <div class="visit__map">
+      <div id="map" class="map" aria-label="Map showing JaMandi Coffee Café at 39 Murray Street, Mbombela"></div>
+      <a class="map__overlay-link" href="https://www.google.com/maps/search/?api=1&query=39+Murray+Street+Mbombela" target="_blank" rel="noopener">
+        <span>Get directions</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="news" id="newsletter">
+  <div class="news__inner">
+    <h2 class="h2 h2--light">Specials, <em>straight to your inbox</em>.</h2>
+    <p>Once a month — what's new on the menu, weekend specials &amp; the odd surprise. No spam, ever.</p>
+    <form class="news__form" id="newsForm" novalidate>
+      <input type="email" placeholder="Enter your email address" aria-label="Email address" required />
+      <button type="submit">Subscribe
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+    <p class="news__msg" id="newsMsg" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__brand">
+      <div class="foot__logo">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="26" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M18 30h24M30 18v24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="foot__tag">Breakfasts · Burgers · Coffee · A friendly corner of Mbombela.</p>
+    </div>
+
+    <div class="foot__col">
+      <h4>Visit</h4>
+      <p>39 Murray Street<br/>Mbombela, 1201<br/>Mpumalanga</p>
+    </div>
+
+    <div class="foot__col">
+      <h4>Hours</h4>
+      <p>Mon–Fri · 07:00–17:00<br/>Sat · 07:30–15:00<br/>Sun · 08:00–13:00</p>
+    </div>
+
+    <div class="foot__col">
+      <h4>Follow</h4>
+      <ul class="foot__social">
+        <li><a href="#" aria-label="Facebook">Facebook</a></li>
+        <li><a href="#" aria-label="Instagram">Instagram</a></li>
+        <li><a href="#" aria-label="WhatsApp">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot__bottom">
+    <span>© <span id="year"></span> JaMandi Coffee Café · Hosted by Kevin &amp; Madelein Pereira</span>
+    <span class="foot__handcraft">Made with care in Mbombela.</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
