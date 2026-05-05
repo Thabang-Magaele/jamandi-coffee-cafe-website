@@ -49,7 +49,7 @@
   // -------- Scroll reveal (sections that enter viewport) --------
   const revealEls = document.querySelectorAll(
     '.story__copy, .story__art, .section-head, .menu__tabs, .menu__panels, ' +
-    '.bakery__intro, .tile, .quote blockquote, .visit__copy, .visit__map, .news__inner'
+    '.favs__intro, .card, .quote blockquote, .visit__copy, .visit__map, .news__inner, .platters__copy, .platters__chips'
   );
 
   // initialize hidden state
@@ -76,35 +76,16 @@
     revealEls.forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
   }
 
-  // -------- Subtle parallax on hero beans --------
-  const beans = document.querySelectorAll('.hero__bean');
-  if (beans.length && window.matchMedia('(min-width: 768px)').matches) {
+  // -------- Subtle parallax on hero shapes & hearts --------
+  const floats = document.querySelectorAll('.hero__shape, .hero__heart');
+  if (floats.length && window.matchMedia('(min-width: 768px)').matches) {
     window.addEventListener('mousemove', (e) => {
       const x = (e.clientX / window.innerWidth - 0.5);
       const y = (e.clientY / window.innerHeight - 0.5);
-      beans.forEach((b, i) => {
-        const depth = (i + 1) * 12;
+      floats.forEach((b, i) => {
+        const depth = (i + 1) * 8;
         b.style.translate = `${x * depth}px ${y * depth}px`;
       });
-    });
-  }
-
-  // -------- Newsletter --------
-  const form = document.getElementById('newsForm');
-  const msg = document.getElementById('newsMsg');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = form.querySelector('input[type="email"]').value.trim();
-      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!valid) {
-        msg.textContent = 'Hmm — that email looks shy. Try again?';
-        msg.style.color = '#e8a07a';
-        return;
-      }
-      msg.textContent = 'Welcome — first letter brewing now ☕';
-      msg.style.color = '';
-      form.reset();
     });
   }
 
@@ -154,8 +135,8 @@
 
     marker.bindPopup(
       '<strong>JaMandi Coffee Café</strong>' +
-      '<span>39 Murray Street<br>Mbombela, 1201</span><br>' +
-      '<small>Open today · 07:00 — 17:00</small>'
+      '<span>Murray Medical Building, Shop 4<br>Murray Street, Mbombela<br>(next to Frieso Hardware)</span>' +
+      '<small>Mon — Fri · 08:00 — 16:30</small>'
     );
 
     // Open the popup once after the drop animation settles
